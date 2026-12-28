@@ -1,0 +1,34 @@
+# Secrets and local environment
+.env
+.env.local
+.local_session_secret
+*.pem
+*.key
+
+# Terraform state and artifacts (keep .terraform.lock.hcl committed)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Build outputs
+build/
+dist/
+*.zip
+
+# LocalStack data
+localstack_data/
+.localstack/
+
+# Sample/personal images and test downloads
+car.jpg
+downloaded_*.jpg
+*.tmp
