@@ -63,7 +63,3 @@ This document records the major technical choices for **SnapShare**, the alterna
 - **IAM:** Lambda execution role only allows `s3:PutObject`, `s3:GetObject`, `s3:DeleteObject` on `${bucket_arn}/sessions/*` and `logs:CreateLogStream`, `logs:PutLogEvents` on its own log group.
 - **Partial Failures:** If storing the original image succeeds but storing the thumbnail fails, `s3_service.py` deletes the orphaned original as best-effort cleanup before returning HTTP 500.
 - **Safe Errors:** Public responses never expose internal stack traces, S3 keys, cookies, or environment secrets.
-
-## 11. How the Design Would Change at Larger Scale
-- **For much larger files (e.g., 50–500 MB):** API Gateway's 10 MB payload limit would block direct uploads. Switch to **presigned S3 PUT URLs** for direct browser-to-S3 upload, validate/thumbnail asynchronously via **S3 Event Notifications → SQS → Lambda**, and store processing status in DynamoDB.
-- **For millions of uploads/day:** Add **CloudFront** in front of API Gateway with signed cookies (much cheaper egress & lower latency), consider **HTTP API (v2)** for lower per-request API Gateway cost, use **DynamoDB** for searchable metadata/ownership if users need cross-device galleries, and add **dead-letter queues (DLQs)**, alarms, and structured tracing (AWS X-Ray).
